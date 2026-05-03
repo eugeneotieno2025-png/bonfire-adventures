@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bonfire Adventures – Your Dream Vacation Starts Here</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --orange: #FF5C00;
+    --orange-light: #FF7A2E;
+    --orange-glow: rgba(255,92,0,0.18);
+    --white: #FFFFFF;
+    --cream: #FFF8F3;
+    --dark: #1A1008;
+    --mid: #4A3728;
+    --card-radius: 20px;
+    --font-display: 'Playfair Display', serif;
+    --font-body: 'DM Sans', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--cream);
+    color: var(--dark);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(255,92,0,0.12);
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .logo-flame {
+    width: 36px; height: 36px;
+    background: var(--orange);
+    border-radius: 50% 50% 40% 40%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    animation: flicker 2.4s ease-in-out infinite;
+  }
+  @keyframes flicker {
+    0%,100%{transform:scaleY(1) rotate(-2deg);}
+    50%{transform:scaleY(1.08) rotate(2deg);}
+  }
+  .logo-text {
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 900;
+    color: var(--dark);
+    line-height: 1;
+  }
+  .logo-text span { color: var(--orange); }
+  .nav-cta {
+    background: var(--orange);
+    color: #fff;
+    border: none;
+    border-radius: 50px;
+    padding: 9px 18px;
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    letter-spacing: 0.3px;
+    box-shadow: 0 4px 16px rgba(255,92,0,0.35);
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .nav-cta:active { transform: scale(0.97); }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 0 0 48px;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background-image: url('https://images.unsplash.com/photo-1516426122078-c23e76319801?w=900&q=80');
+    background-size: cover;
+    background-position: center 30%;
+    transform: scale(1.04);
+    animation: heroZoom 12s ease-in-out forwards;
+  }
+  @keyframes heroZoom {
+    from { transform: scale(1.04); }
+    to   { transform: scale(1.0); }
+  }
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      170deg,
+      rgba(26,16,8,0.15) 0%,
+      rgba(26,16,8,0.72) 65%,
+      rgba(26,16,8,0.92) 100%
+    );
+  }
+  .hero-badge {
+    position: absolute;
+    top: 88px; left: 20px;
+    background: rgba(255,92,0,0.92);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 50px;
+    animation: fadeUp 0.7s 0.3s both;
+  }
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 0 22px;
+  }
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: rgba(255,255,255,0.75);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    animation: fadeUp 0.7s 0.4s both;
+  }
+  .hero-tag::before {
+    content: '';
+    width: 20px; height: 2px;
+    background: var(--orange);
+    display: inline-block;
+  }
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(36px, 10vw, 52px);
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.1;
+    margin-bottom: 16px;
+    animation: fadeUp 0.7s 0.5s both;
+  }
+  .hero h1 em {
+    font-style: normal;
+    color: var(--orange-light);
+  }
+  .hero-sub {
+    color: rgba(255,255,255,0.72);
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 32px;
+    animation: fadeUp 0.7s 0.6s both;
+    max-width: 340px;
+  }
+  .hero-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    animation: fadeUp 0.7s 0.75s both;
+  }
+  .btn-primary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: var(--orange);
+    color: #fff;
+    border: none;
+    border-radius: 14px;
+    padding: 17px 24px;
+    font-family: var(--font-body);
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 8px 28px rgba(255,92,0,0.45);
+    transition: transform 0.15s, box-shadow 0.15s;
+    text-decoration: none;
+    width: 100%;
+  }
+  .btn-primary:active { transform: scale(0.98); box-shadow: 0 4px 14px rgba(255,92,0,0.4); }
+  .btn-primary svg { flex-shrink: 0; }
+  .hero-stats {
+    display: flex;
+    gap: 28px;
+    margin-top: 36px;
+    animation: fadeUp 0.7s 0.9s both;
+  }
+  .stat { text-align: left; }
+  .stat-num {
+    font-family: var(--font-display);
+    font-size: 26px;
+    font-weight: 900;
+    color: #fff;
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 11px;
+    color: rgba(255,255,255,0.55);
+    margin-top: 3px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+  }
+  .stat-divider {
+    width: 1px;
+    background: rgba(255,255,255,0.2);
+    align-self: stretch;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(22px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── SECTION WRAPPER ── */
+  section { padding: 56px 20px; }
+
+  .section-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 10px;
+  }
+  .section-label::after {
+    content: '';
+    display: inline-block;
+    width: 28px; height: 2px;
+    background: var(--orange);
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(26px, 7vw, 34px);
+    font-weight: 900;
+    color: var(--dark);
+    line-height: 1.15;
+    margin-bottom: 6px;
+  }
+  .section-sub {
+    font-size: 14px;
+    color: var(--mid);
+    line-height: 1.6;
+    margin-bottom: 28px;
+  }
+
+  /* ── DEAL GRID ── */
+  .deals-section { background: #fff; }
+  .deals-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .deal-card {
+    position: relative;
+    border-radius: var(--card-radius);
+    overflow: hidden;
+    height: 260px;
+    cursor: pointer;
+    box-shadow: 0 8px 32px rgba(26,16,8,0.14);
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+  .deal-card:active { transform: scale(0.98); }
+  .deal-card img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s ease;
+  }
+  .deal-card:hover img { transform: scale(1.04); }
+  .deal-card-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(170deg, rgba(0,0,0,0.05) 30%, rgba(26,16,8,0.82) 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 20px;
+  }
+  .deal-pill {
+    display: inline-block;
+    background: var(--orange);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 50px;
+    margin-bottom: 8px;
+    width: fit-content;
+  }
+  .deal-title {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.15;
+    margin-bottom: 6px;
+  }
+  .deal-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .deal-price {
+    color: var(--orange-light);
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .deal-arrow {
+    width: 34px; height: 34px;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 16px;
+    backdrop-filter: blur(4px);
+  }
+
+  /* ── SOCIAL PROOF ── */
+  .proof-section {
+    background: linear-gradient(135deg, #1A1008 0%, #3B1F0A 100%);
+    position: relative;
+    overflow: hidden;
+  }
+  .proof-section::before {
+    content: '🔥';
+    position: absolute;
+    font-size: 200px;
+    opacity: 0.04;
+    top: -30px; right: -30px;
+    transform: rotate(15deg);
+    line-height: 1;
+  }
+  .proof-section .section-title { color: #fff; }
+  .proof-section .section-sub { color: rgba(255,255,255,0.55); }
+  .awards-row {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 32px;
+  }
+  .award-card {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 14px;
+    padding: 16px 18px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    backdrop-filter: blur(8px);
+  }
+  .award-icon {
+    width: 44px; height: 44px;
+    background: linear-gradient(135deg, var(--orange), #FF9A00);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+  .award-text { flex: 1; }
+  .award-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+    line-height: 1.2;
+    margin-bottom: 2px;
+  }
+  .award-year {
+    font-size: 11px;
+    color: rgba(255,255,255,0.45);
+    letter-spacing: 0.5px;
+  }
+  .stars {
+    display: flex;
+    gap: 3px;
+    margin-bottom: 20px;
+  }
+  .star { color: #FFB800; font-size: 22px; }
+  .rating-block {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 14px;
+    padding: 20px;
+    text-align: center;
+  }
+  .rating-num {
+    font-family: var(--font-display);
+    font-size: 48px;
+    font-weight: 900;
+    color: #fff;
+    line-height: 1;
+  }
+  .rating-label {
+    font-size: 12px;
+    color: rgba(255,255,255,0.5);
+    margin-top: 4px;
+    letter-spacing: 0.5px;
+  }
+
+  /* ── TESTIMONIALS ── */
+  .testi-section { background: var(--cream); }
+  .testi-scroll {
+    display: flex;
+    gap: 14px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .testi-scroll::-webkit-scrollbar { display: none; }
+  .testi-card {
+    min-width: 280px;
+    background: #fff;
+    border-radius: 18px;
+    padding: 22px 18px;
+    scroll-snap-align: start;
+    box-shadow: 0 4px 20px rgba(26,16,8,0.08);
+    flex-shrink: 0;
+  }
+  .testi-stars { font-size: 14px; color: #FFB800; margin-bottom: 10px; }
+  .testi-text {
+    font-size: 14px;
+    color: var(--mid);
+    line-height: 1.6;
+    margin-bottom: 16px;
+    font-style: italic;
+  }
+  .testi-author {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .testi-avatar {
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--orange);
+  }
+  .testi-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--dark);
+  }
+  .testi-trip {
+    font-size: 11px;
+    color: var(--orange);
+    font-weight: 500;
+  }
+
+  /* ── PACKAGES STRIP ── */
+  .packages-section {
+    background: #fff;
+    padding: 48px 0;
+  }
+  .packages-header { padding: 0 20px; }
+  .packages-scroll {
+    display: flex;
+    gap: 14px;
+    overflow-x: auto;
+    padding: 8px 20px 16px;
+    scrollbar-width: none;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+  }
+  .packages-scroll::-webkit-scrollbar { display: none; }
+  .pkg-card {
+    min-width: 200px;
+    border-radius: 16px;
+    overflow: hidden;
+    scroll-snap-align: start;
+    flex-shrink: 0;
+    position: relative;
+    height: 180px;
+    box-shadow: 0 6px 24px rgba(26,16,8,0.12);
+  }
+  .pkg-card img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+  }
+  .pkg-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(170deg, transparent 30%, rgba(26,16,8,0.85) 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 14px;
+  }
+  .pkg-name {
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.2;
+  }
+  .pkg-from {
+    font-size: 11px;
+    color: rgba(255,255,255,0.65);
+    margin-top: 2px;
+  }
+
+  /* ── AI CHAT ── */
+  .chat-fab {
+    position: fixed;
+    bottom: 90px;
+    right: 18px;
+    z-index: 200;
+  }
+  .chat-btn {
+    width: 58px; height: 58px;
+    background: linear-gradient(135deg, #1A1008, #3B2010);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 6px 24px rgba(26,16,8,0.4);
+    border: 2px solid var(--orange);
+    transition: transform 0.2s;
+    position: relative;
+  }
+  .chat-btn:active { transform: scale(0.95); }
+  .chat-btn svg { width: 26px; height: 26px; }
+  .chat-ping {
+    position: absolute;
+    top: -3px; right: -3px;
+    width: 14px; height: 14px;
+    background: var(--orange);
+    border-radius: 50%;
+    border: 2px solid #fff;
+    animation: ping 1.8s ease-in-out infinite;
+  }
+  @keyframes ping {
+    0%,100%{transform:scale(1);opacity:1;}
+    50%{transform:scale(1.3);opacity:0.7;}
+  }
+  .chat-label {
+    position: absolute;
+    right: 68px;
+    background: var(--dark);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 6px;
+    white-space: nowrap;
+    top: 50%; transform: translateY(-50%);
+  }
+  .chat-label::after {
+    content: '';
+    position: absolute;
+    right: -5px; top: 50%;
+    transform: translateY(-50%);
+    border: 5px solid transparent;
+    border-right: none;
+    border-left-color: var(--dark);
+  }
+
+  /* chat window */
+  .chat-window {
+    position: fixed;
+    bottom: 160px; right: 14px;
+    width: calc(100vw - 28px);
+    max-width: 360px;
+    background: #fff;
+    border-radius: 24px;
+    box-shadow: 0 16px 56px rgba(26,16,8,0.28);
+    z-index: 199;
+    overflow: hidden;
+    display: none;
+    flex-direction: column;
+    animation: slideUp 0.3s ease;
+    max-height: 70svh;
+  }
+  .chat-window.open { display: flex; }
+  @keyframes slideUp {
+    from { opacity:0; transform: translateY(20px); }
+    to   { opacity:1; transform: translateY(0); }
+  }
+  .chat-header {
+    background: linear-gradient(135deg, #1A1008, #3B2010);
+    padding: 16px 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .chat-avatar {
+    width: 40px; height: 40px;
+    background: var(--orange);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .chat-header-info { flex: 1; }
+  .chat-header-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: #fff;
+  }
+  .chat-header-status {
+    font-size: 11px;
+    color: #4ADE80;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 2px;
+  }
+  .chat-header-status::before {
+    content: '';
+    width: 7px; height: 7px;
+    background: #4ADE80;
+    border-radius: 50%;
+    display: inline-block;
+  }
+  .chat-close {
+    background: rgba(255,255,255,0.12);
+    border: none;
+    border-radius: 50%;
+    width: 30px; height: 30px;
+    color: #fff;
+    cursor: pointer;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background: #F8F4F0;
+  }
+  .msg {
+    max-width: 82%;
+    padding: 11px 14px;
+    border-radius: 16px;
+    font-size: 13.5px;
+    line-height: 1.5;
+  }
+  .msg-bot {
+    background: #fff;
+    color: var(--dark);
+    border-bottom-left-radius: 4px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+    align-self: flex-start;
+  }
+  .msg-user {
+    background: var(--orange);
+    color: #fff;
+    border-bottom-right-radius: 4px;
+    align-self: flex-end;
+  }
+  .quick-replies {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    padding: 0 16px 12px;
+    background: #F8F4F0;
+  }
+  .qr-btn {
+    background: #fff;
+    border: 1.5px solid var(--orange);
+    color: var(--orange);
+    border-radius: 50px;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: var(--font-body);
+    transition: background 0.15s, color 0.15s;
+  }
+  .qr-btn:active { background: var(--orange); color: #fff; }
+  .chat-input-row {
+    display: flex;
+    gap: 8px;
+    padding: 12px 14px;
+    border-top: 1px solid rgba(26,16,8,0.08);
+    background: #fff;
+  }
+  .chat-input {
+    flex: 1;
+    border: 1.5px solid rgba(26,16,8,0.12);
+    border-radius: 50px;
+    padding: 10px 14px;
+    font-family: var(--font-body);
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .chat-input:focus { border-color: var(--orange); }
+  .chat-send {
+    width: 40px; height: 40px;
+    background: var(--orange);
+    border: none;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    box-shadow: 0 3px 12px rgba(255,92,0,0.35);
+  }
+  .chat-send:active { transform: scale(0.95); }
+
+  /* ── STICKY WA ── */
+  .wa-sticky {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    z-index: 150;
+    background: #fff;
+    border-top: 1px solid rgba(26,16,8,0.08);
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+  }
+  .wa-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: #25D366;
+    color: #fff;
+    border-radius: 14px;
+    padding: 15px;
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 6px 24px rgba(37,211,102,0.38);
+    letter-spacing: 0.2px;
+    transition: transform 0.15s;
+  }
+  .wa-btn:active { transform: scale(0.98); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #1A1008;
+    color: rgba(255,255,255,0.45);
+    text-align: center;
+    padding: 28px 20px 100px;
+    font-size: 12px;
+    line-height: 1.7;
+  }
+  footer a { color: var(--orange); text-decoration: none; }
+  .footer-logo {
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 900;
+    color: #fff;
+    margin-bottom: 8px;
+  }
+  .footer-logo span { color: var(--orange); }
+
+  /* ── UTILITY ── */
+  .pb-wa { padding-bottom: 80px; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">
+    <div class="logo-flame">🔥</div>
+    <div>
+      <div class="logo-text"><span>Bonfire</span> Adventures</div>
+    </div>
+  </div>
+  <button class="nav-cta" onclick="document.getElementById('deals').scrollIntoView({behavior:'smooth'})">View Deals</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-badge">🏆 Kenya's #1 Travel Agency</div>
+  <div class="hero-content">
+    <div class="hero-tag">Bonfire Adventures</div>
+    <h1>Your Dream<br>Vacation<br><em>Starts Here.</em></h1>
+    <p class="hero-sub">From Maasai Mara sunrises to Diani Beach sunsets — we handle every detail so you don't have to.</p>
+    <div class="hero-actions">
+      <a href="#deals" class="btn-primary" onclick="event.preventDefault();document.getElementById('deals').scrollIntoView({behavior:'smooth'})">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+        View Trending Deals
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">50K+</div>
+        <div class="stat-label">Happy Clients</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <div class="stat-num">15+</div>
+        <div class="stat-label">Years Active</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <div class="stat-num">30+</div>
+        <div class="stat-label">Destinations</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEALS -->
+<section class="deals-section" id="deals">
+  <div class="section-label">Trending Now</div>
+  <div class="section-title">Top Packages<br>This Season</div>
+  <p class="section-sub">Handpicked experiences for every kind of traveller. Book today, travel tomorrow.</p>
+
+  <div class="deals-grid">
+
+    <div class="deal-card" onclick="openChat('Maasai Mara Safari')">
+      <img src="https://images.unsplash.com/photo-1516426122078-c23e76319801?w=700&q=80" alt="Maasai Mara Safari" loading="lazy">
+      <div class="deal-card-overlay">
+        <div class="deal-pill">🦁 Wildlife</div>
+        <div class="deal-title">Maasai Mara Safaris</div>
+        <div class="deal-meta">
+          <div class="deal-price">From KSh 28,500 / person</div>
+          <div class="deal-arrow">→</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="deal-card" onclick="openChat('Diani Beach Getaway')">
+      <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=700&q=80" alt="Diani Beach" loading="lazy">
+      <div class="deal-card-overlay">
+        <div class="deal-pill">🌊 Beach</div>
+        <div class="deal-title">Diani Beach Getaways</div>
+        <div class="deal-meta">
+          <div class="deal-price">From KSh 35,000 / person</div>
+          <div class="deal-arrow">→</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="deal-card" onclick="openChat('International Honeymoon')">
+      <img src="https://images.unsplash.com/photo-1474552226712-ac0f0961a954?w=700&q=80" alt="Honeymoon" loading="lazy">
+      <div class="deal-card-overlay">
+        <div class="deal-pill">💍 Honeymoon</div>
+        <div class="deal-title">International Honeymoons</div>
+        <div class="deal-meta">
+          <div class="deal-price">From KSh 95,000 / couple</div>
+          <div class="deal-arrow">→</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PACKAGES SCROLL -->
+<section class="packages-section">
+  <div class="packages-header">
+    <div class="section-label">Explore More</div>
+    <div class="section-title">All Destinations</div>
+    <p class="section-sub" style="margin-bottom:4px;">Scroll to explore our full collection.</p>
+  </div>
+  <div class="packages-scroll">
+    <div class="pkg-card">
+      <img src="https://images.unsplash.com/photo-1535941339077-2dd1c7963098?w=400&q=80" alt="Zanzibar">
+      <div class="pkg-overlay">
+        <div class="pkg-name">Zanzibar</div>
+        <div class="pkg-from">From KSh 42,000</div>
+      </div>
+    </div>
+    <div class="pkg-card">
+      <img src="https://images.unsplash.com/photo-1596422846543-75c6fc197f07?w=400&q=80" alt="Dubai">
+      <div class="pkg-overlay">
+        <div class="pkg-name">Dubai</div>
+        <div class="pkg-from">From KSh 110,000</div>
+      </div>
+    </div>
+    <div class="pkg-card">
+      <img src="https://images.unsplash.com/photo-1580060839134-75a5edca2e99?w=400&q=80" alt="Turkey">
+      <div class="pkg-overlay">
+        <div class="pkg-name">Turkey</div>
+        <div class="pkg-from">From KSh 128,000</div>
+      </div>
+    </div>
+    <div class="pkg-card">
+      <img src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=400&q=80" alt="Road Trip">
+      <div class="pkg-overlay">
+        <div class="pkg-name">Kenya Escapes</div>
+        <div class="pkg-from">From KSh 18,000</div>
+      </div>
+    </div>
+    <div class="pkg-card">
+      <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=400&q=80" alt="Flights">
+      <div class="pkg-overlay">
+        <div class="pkg-name">Flight Bookings</div>
+        <div class="pkg-from">Best Fares</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOCIAL PROOF -->
+<section class="proof-section">
+  <div class="section-label" style="color:rgba(255,165,80,0.85);">Recognition</div>
+  <div class="section-title">Kenya's Most<br>Awarded Travel Agency</div>
+  <p class="section-sub">Trusted by thousands of Kenyan families for over a decade.</p>
+
+  <div class="stars">
+    <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+  </div>
+
+  <div class="awards-row">
+    <div class="award-card">
+      <div class="award-icon">🏆</div>
+      <div class="award-text">
+        <div class="award-title">Best Travel Agency in Kenya</div>
+        <div class="award-year">KATA Awards · 2023</div>
+      </div>
+    </div>
+    <div class="award-card">
+      <div class="award-icon">⭐</div>
+      <div class="award-text">
+        <div class="award-title">Customer Excellence Award</div>
+        <div class="award-year">Tourism Board · 2022</div>
+      </div>
+    </div>
+    <div class="award-card">
+      <div class="award-icon">✈️</div>
+      <div class="award-text">
+        <div class="award-title">Top-Rated Agency on Social Media</div>
+        <div class="award-year">50,000+ Followers · Ongoing</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="rating-block">
+    <div class="rating-num">4.9</div>
+    <div class="stars" style="justify-content:center;margin-top:6px;margin-bottom:4px;">
+      <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+    </div>
+    <div class="rating-label">Based on 3,200+ verified reviews</div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testi-section">
+  <div class="section-label">Real Stories</div>
+  <div class="section-title">What Our Clients Say</div>
+  <p class="section-sub">Nairobi families who trusted us with their best moments.</p>
+
+  <div class="testi-scroll">
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Bonfire planned our Diani honeymoon perfectly. Every detail was taken care of — hotel, transfers, and even sunset dinner. 10/10 would recommend!"</p>
+      <div class="testi-author">
+        <img class="testi-avatar" src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=100&q=80" alt="Wanjiru">
+        <div>
+          <div class="testi-name">Wanjiru M.</div>
+          <div class="testi-trip">Diani Honeymoon</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Safari was incredible. We saw the Big Five on day one! The team booked our SGR and everything was seamless. Truly Kenya's best travel agency."</p>
+      <div class="testi-author">
+        <img class="testi-avatar" src="https://images.unsplash.com/photo-1506277886164-e25aa3f4ef7f?w=100&q=80" alt="Kamau">
+        <div>
+          <div class="testi-name">Kamau O.</div>
+          <div class="testi-trip">Mara Safari</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Dubai trip was flawless. Flights, hotel, and city tour all arranged by Bonfire. Prices were very fair. We're already planning our next trip with them!"</p>
+      <div class="testi-author">
+        <img class="testi-avatar" src="https://images.unsplash.com/photo-1567532939604-b6b5b0db2604?w=100&q=80" alt="Aisha">
+        <div>
+          <div class="testi-name">Aisha K.</div>
+          <div class="testi-trip">Dubai Family Trip</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="pb-wa">
+  <div class="footer-logo"><span>Bonfire</span> Adventures</div>
+  <p>Yala Towers, Nairobi, Kenya<br>
+  <a href="tel:+254700000000">+254 700 000 000</a> · <a href="#">info@bonfireadventures.co.ke</a></p>
+  <p style="margin-top:14px;">Local & International Packages · SGR & Flight Bookings</p>
+  <p style="margin-top:18px;font-size:11px;opacity:0.4;">Website by <a href="https://wa.me/254782989677" style="color:var(--orange)">Proof Creation</a></p>
+</footer>
+
+<!-- AI CHAT FAB -->
+<div class="chat-fab" id="chatFab">
+  <div class="chat-label">24/7 Travel Expert</div>
+  <div class="chat-btn" onclick="toggleChat()">
+    <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+    </svg>
+    <div class="chat-ping"></div>
+  </div>
+</div>
+
+<!-- CHAT WINDOW -->
+<div class="chat-window" id="chatWindow">
+  <div class="chat-header">
+    <div class="chat-avatar">🔥</div>
+    <div class="chat-header-info">
+      <div class="chat-header-name">Bonfire Travel Expert</div>
+      <div class="chat-header-status">Online – Typically replies instantly</div>
+    </div>
+    <button class="chat-close" onclick="toggleChat()">✕</button>
+  </div>
+  <div class="chat-messages" id="chatMessages">
+    <div class="msg msg-bot">👋 Hello! I'm your 24/7 Bonfire Travel Expert. How can I help you plan your perfect trip today?</div>
+    <div class="msg msg-bot">You can ask me about our packages, pricing, SGR bookings, or our office location.</div>
+  </div>
+  <div class="quick-replies" id="quickReplies">
+    <button class="qr-btn" onclick="qrClick('Where are you located?')">📍 Location</button>
+    <button class="qr-btn" onclick="qrClick('What packages do you offer?')">🌍 Packages</button>
+    <button class="qr-btn" onclick="qrClick('Do you book SGR and flights?')">✈️ SGR & Flights</button>
+    <button class="qr-btn" onclick="qrClick('How do I book?')">📝 How to Book</button>
+  </div>
+  <div class="chat-input-row">
+    <input class="chat-input" id="chatInput" type="text" placeholder="Ask anything about travel..." onkeydown="if(event.key==='Enter')sendMsg()">
+    <button class="chat-send" onclick="sendMsg()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+    </button>
+  </div>
+</div>
+
+<!-- STICKY WA -->
+<div class="wa-sticky">
+  <a class="wa-btn" href="https://wa.me/254700000000?text=Hi%20Bonfire%20Adventures!%20I%27d%20like%20to%20inquire%20about%20a%20travel%20package." target="_blank">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    Inquire via WhatsApp
+  </a>
+</div>
+
+<script>
+  // ── CHAT ENGINE ──
+  const knowledgeBase = {
+    location: "We are based at **Yala Towers, Nairobi** — easy to find and walk in any weekday for a free consultation!",
+    packages: "We offer both **local and international packages** — from Maasai Mara safaris and Diani beach getaways right here in Kenya, to Dubai, Zanzibar, Turkey, Maldives, and honeymoon destinations worldwide.",
+    sgr: "Yes! We handle all **SGR (Standard Gauge Railway) and Flight bookings** end-to-end. Just tell us your travel dates and we'll sort tickets, transfers, and accommodation.",
+    book: "Booking is easy! You can:\n1. WhatsApp us directly below\n2. Visit our office at Yala Towers, Nairobi\n3. Chat right here and we'll connect you to an agent.",
+    greeting: "Hello! I'm Bonfire's 24/7 Travel Expert 🔥. Ask me anything — packages, prices, SGR, flights, or our location!",
+    default: "Great question! For detailed pricing and availability, our team can give you the most up-to-date information. You can WhatsApp us directly using the button below, or ask me about: our **location**, **packages**, **SGR & flights**, or **how to book**."
+  };
+
+  function getBotReply(msg) {
+    const m = msg.toLowerCase();
+    if (m.includes('locat') || m.includes('office') || m.includes('address') || m.includes('where') || m.includes('yala') || m.includes('nairobi'))
+      return knowledgeBase.location;
+    if (m.includes('sgr') || m.includes('flight') || m.includes('train') || m.includes('ticket') || m.includes('airline'))
+      return knowledgeBase.sgr;
+    if (m.includes('package') || m.includes('offer') || m.includes('deal') || m.includes('international') || m.includes('local') || m.includes('destination'))
+      return knowledgeBase.packages;
+    if (m.includes('book') || m.includes('reserv') || m.includes('enquir') || m.includes('inquir') || m.includes('how'))
+      return knowledgeBase.book;
+    if (m.includes('hello') || m.includes('hi ') || m.match(/^hi$/))
+      return knowledgeBase.greeting;
+    if (m.includes('mara') || m.includes('safari') || m.includes('masai'))
+      return "The **Maasai Mara Safari** is our most popular package! Prices start from **KSh 28,500 per person** for a 2-night trip including game drives, accommodation, and transfers. WhatsApp us for current availability and group discounts!";
+    if (m.includes('diani') || m.includes('beach') || m.includes('coast'))
+      return "**Diani Beach Getaways** are perfect for a quick escape! Packages start from **KSh 35,000 per person** including accommodation and transfers. We have 2, 3, and 5-night options. WhatsApp us to book!";
+    if (m.includes('honeymoon') || m.includes('wedding') || m.includes('couple'))
+      return "Congratulations! 🎉 Our **International Honeymoon packages** start from **KSh 95,000 per couple** to destinations like Zanzibar, Maldives, Turkey and more. All inclusive options available. WhatsApp us and we'll create your perfect itinerary!";
+    if (m.includes('price') || m.includes('cost') || m.includes('ksh') || m.includes('budget') || m.includes('cheap') || m.includes('afford'))
+      return "We have packages for every budget — from **KSh 18,000** for local Kenya escapes to premium international honeymoons. Tell us your destination and we'll find the best deal for you!";
+    return knowledgeBase.default;
+  }
+
+  function addMsg(text, isUser) {
+    const el = document.createElement('div');
+    el.className = 'msg ' + (isUser ? 'msg-user' : 'msg-bot');
+    el.innerHTML = text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>');
+    document.getElementById('chatMessages').appendChild(el);
+    el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  function sendMsg() {
+    const input = document.getElementById('chatInput');
+    const text = input.value.trim();
+    if (!text) return;
+    addMsg(text, true);
+    input.value = '';
+    document.getElementById('quickReplies').style.display = 'none';
+    setTimeout(() => addMsg(getBotReply(text), false), 650);
+  }
+
+  function qrClick(text) {
+    addMsg(text, true);
+    document.getElementById('quickReplies').style.display = 'none';
+    setTimeout(() => addMsg(getBotReply(text), false), 650);
+  }
+
+  function openChat(topic) {
+    const win = document.getElementById('chatWindow');
+    win.classList.add('open');
+    const t = {
+      'Maasai Mara Safari': 'I am interested in the Maasai Mara Safari package.',
+      'Diani Beach Getaway': 'Tell me about the Diani Beach Getaway.',
+      'International Honeymoon': 'I would like info on International Honeymoon packages.',
+    }[topic] || `Tell me about ${topic}.`;
+    setTimeout(() => { addMsg(t, true); setTimeout(() => addMsg(getBotReply(t), false), 650); }, 300);
+    document.getElementById('quickReplies').style.display = 'none';
+  }
+
+  function toggleChat() {
+    document.getElementById('chatWindow').classList.toggle('open');
+    // Hide label after first open
+    document.querySelector('.chat-label').style.display = 'none';
+  }
+
+  // scroll-triggered fade animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.deal-card, .award-card, .testi-card, .pkg-card, .rating-block').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(24px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
